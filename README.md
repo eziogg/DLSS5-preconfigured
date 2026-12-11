@@ -11,9 +11,9 @@ Works across **RTX 20, 30, 40, and 50 series GPUs** (uses the `compat-fp16` `310
 > **Important:** Download the complete `.zip` from **[Releases](https://github.com/eziogg/DLSS5-preconfigured/releases)**. (`nvngx_dlssnr.dll` is ~263 MiB and cannot be hosted in the main repo file tree).
 
 1. Download **`dlss5_preconfigured.zip`** from **[Releases](https://github.com/eziogg/DLSS5-preconfigured/releases)**.
-2. Extract all 4 files directly next to your game's `.exe` (e.g., alongside `larp.exe` in `larp\bin\`, or next to your game executable):
+2. Extract all 4 files next to your **build's `.exe`** (inside `bin\` if your build has one, or right beside `larp.exe` / `darner.exe` / `vodka` / your game `.exe` — **not** next to `game_scarlett_master.exe`):
    ```text
-   <GameFolder>\
+   <BuildExeOrBinFolder>\
    ├── dxgi.dll                  (ReShade w/ Full Add-on Support)
    ├── nvngx_dlssnr.dll          (310.9.16 compat-fp16 for RTX 20/30/40/50)
    ├── renodx-dlss5.addon64      (RenoDX DLSS 5 Add-on)
@@ -39,3 +39,5 @@ Prefer downloading every piece from upstream? Grab:
 1. **ReShade (with Full Add-on Support):** [reshade.me](https://reshade.me)
 2. **RenoDX DLSS 5 (`10.8.0`):** [RankFTW/rhi-repo (`renodx-dlss5-10.8.0`)](https://github.com/RankFTW/rhi-repo/releases/tag/renodx-dlss5-10.8.0)
 3. **`nvngx_dlssnr.dll` (`310.9.16`):** [RankFTW/rhi-repo (`dlssnr-310.9.16`)](https://github.com/RankFTW/rhi-repo/releases/tag/dlssnr-310.9.16) — download `nvngx_dlssnr_310.9.16.zip` (not `-nvidia.zip` unless on RTX 50), or build from NVIDIA's DLL using [clshortfuse/openNR](https://github.com/clshortfuse/openNR).
+
+if `renodx-dlss5.addon64` doesn't hook DLSS early enough on `version.dll`, add `LoadFromDllMain=renodx-dlss5.addon64` under `[ADDON]` in `ReShade.ini`).
