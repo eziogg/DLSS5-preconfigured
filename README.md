@@ -19,9 +19,9 @@ Works across **RTX 20, 30, 40, and 50 series GPUs** (uses the `compat-fp16` `310
    ├── renodx-dlss5.addon64      (RenoDX DLSS 5 Add-on)
    └── ReShade.ini               (Pre-tuned preset)
    ```
-3. **If using OptiScaler (`dxgi.dll`) — e.g. `XeMFG-on-larp`:**
-   * Do **NOT** overwrite OptiScaler's `dxgi.dll`!
-   * Rename this pack's `dxgi.dll` to **`version.dll`** instead so both OptiScaler (`dxgi.dll`) and ReShade (`version.dll`) load together cleanly.
+3. **If you already have OptiScaler as `dxgi.dll` (e.g., `XeMFG-on-larp`):**
+   * Before extracting this pack, rename your **existing OptiScaler `dxgi.dll` to `version.dll`** (keep `OptiScaler.ini` named `OptiScaler.ini`).
+   * Then drop all 4 files from this pack in normally so ReShade (`dxgi.dll`) and OptiScaler (`version.dll`) load together cleanly.
 4. Launch the game and press **`Home`** to open the ReShade / RenoDX DLSS 5 menu.
 
 ---
