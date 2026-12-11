@@ -26,11 +26,18 @@ Works across **RTX 20, 30, 40, and 50 series GPUs** (uses the `compat-fp16` `310
 
 ---
 
-## GPU & FPS Recommendations
-* **RTX 20 / 30 Series:** Use **1 Pass**, **Hook Point: `Render` (Pre-SR)**, and **Detail Stability: `Always`** to cut the neural rendering cost dramatically without grass/foliage shimmering.
-* **RTX 40 Series:** Runs noticeably faster (~40% lighter than older `310.8.x` builds); still uses the included `compat-fp16` `310.9.16` DLL.
-* **RTX 50 Series:** Works with this pack out of the box, or you can swap in NVIDIA's stock RTX 50 signed DLL for native hardware FP8/FP4.
-* **Visual Tip:** Keep **Local Tone** low (`0.00 – 0.30`) to prevent white halos around characters, and use **Auto Skin Mask** / lower **Skin Structure** (`0.30 – 0.50`) so faces stay natural.
+## Included Preset Details (2-Pass Tuned)
+`ReShade.ini` comes pre-configured with a **2-Pass Pre-SR** preset balanced for visuals and FPS:
+* **Hook Point:** `1` (**Render / Pre-SR**) + **Detail Stability:** `2` (**Always**, prevents foliage shimmer)
+* **Passes & Scale:** `NRPasses = 2` at **`NRResolutionScale = 0.67`** (67% scale cuts 2-pass GPU cost dramatically)
+* **Pass 1 (`NRStyle = 2` / Cinematic):** Intensity `1.0`, Structure `0.75`, Local Tone `0.30`, Skin `0.38` (`AutoMask` + `SkinIndependent` ON)
+* **Pass 2 (`NRStyle = 0` / Default):** Intensity `1.0`, Structure `0.65`, Local Tone `0.30`, Skin `0.25` (`AutoMask` ON)
+* **Hotkeys:** **`Home`** opens the menu | **`F6`** toggles DLSS 5 on/off in real time.
+
+### GPU Tips
+* **RTX 20 / 30 Series:** Works out of the box with the included `0.67` scale 2-Pass setup. If you want extra FPS on heavy games or 20-series cards, drop **`NRPasses` to `1`** or lower **`NRResolutionScale` to `0.50`**.
+* **RTX 40 Series:** Runs noticeably lighter (~40% faster than older `310.8.x` builds); still uses the included `compat-fp16` `310.9.16` DLL.
+* **RTX 50 Series:** Works out of the box, or you can swap in NVIDIA's stock RTX 50 signed DLL for native hardware FP8/FP4.
 
 ---
 
